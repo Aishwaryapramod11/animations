@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sequencing Animations</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <!-- Background glows -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="playground-container">
+      <header class="app-header">
+        <h1>Sequencing Animations</h1>
+        <p class="subtitle">MDN Promise Asynchronous Challenge</p>
+      </header>
+
+      <div class="canvas-card">
+        <div id="alice-container">
+          <img id="alice1" src="creature.png" alt="Mystical glowing creature" />
+          <img id="alice2" src="creature.png" alt="Mystical glowing creature" />
+          <img id="alice3" src="creature.png" alt="Mystical glowing creature" />
+        </div>
+      </div>
+
+      <div class="controls-wrapper">
+        <button id="start-btn" class="start-button">Start Sequence</button>
+        <p id="status-text" class="status-message">Ready to animate</p>
+      </div>
+    </div>
+  </body>
+</html>

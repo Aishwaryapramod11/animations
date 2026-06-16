@@ -1,0 +1,212 @@
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Color Palette - Elegant Dark Violet & Gold/Rose */
+  --bg-main: #0a040b;
+  --bg-card: rgba(22, 11, 28, 0.45);
+  --border-card: rgba(184, 115, 230, 0.15);
+  --border-card-active: rgba(184, 115, 230, 0.35);
+  
+  --primary: #c073e6;
+  --primary-hover: #d294f0;
+  --primary-glow: rgba(192, 115, 230, 0.4);
+  
+  --text-primary: #f5f2f7;
+  --text-secondary: #a99bb0;
+  --text-muted: #6f5f75;
+  
+  --success: #36d399;
+  
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* Abstract Background Glows */
+.bg-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+}
+
+.bg-glow-1 {
+  background-color: #63227a;
+  top: 10%;
+  left: 10%;
+}
+
+.bg-glow-2 {
+  background-color: #1a2a75;
+  bottom: 10%;
+  right: 10%;
+}
+
+/* Container */
+.playground-container {
+  width: 100%;
+  max-width: 450px;
+  z-index: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Header styling */
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #ffffff 0%, #c073e6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+}
+
+.app-header .subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* Canvas Card Box */
+.canvas-card {
+  width: 100%;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.canvas-card.animating-active {
+  border-color: var(--border-card-active);
+  box-shadow: 0 20px 40px rgba(192, 115, 230, 0.1);
+}
+
+/* Diagonal layout for Alice elements */
+#alice-container {
+  width: 260px;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  grid-template-areas:
+    "a1 .  ."
+    ".  a2 ."
+    ".  .  a3";
+}
+
+#alice1 { grid-area: a1; }
+#alice2 { grid-area: a2; }
+#alice3 { grid-area: a3; }
+
+#alice-container img {
+  width: 75px;
+  height: 75px;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 4px 12px rgba(192, 115, 230, 0.4));
+  transition: transform var(--transition-normal);
+}
+
+/* Controls wrapper */
+.controls-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Main Start Button */
+.start-button {
+  width: 100%;
+  max-width: 280px;
+  background: linear-gradient(135deg, #c073e6 0%, #a24cd9 100%);
+  color: #ffffff;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(162, 76, 217, 0.35);
+  transition: all var(--transition-normal);
+  text-align: center;
+}
+
+.start-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(162, 76, 217, 0.55);
+}
+
+.start-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.start-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-card);
+  color: var(--text-muted);
+}
+
+/* Status Message */
+.status-message {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  transition: color var(--transition-fast);
+}
+
+.status-message.animating {
+  color: var(--primary);
+  animation: pulse-text 1.5s infinite alternate;
+}
+
+.status-message.completed {
+  color: var(--success);
+}
+
+@keyframes pulse-text {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
